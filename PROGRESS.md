@@ -10,7 +10,9 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 - Checked live site: Hostinger (LiteSpeed, 82.25.125.238), WordPress; key pages 200, 404/redirects/SSL correct.
 - Cloudflare: free zone for artificiaai.com added by the user, then configured via API (DNS fixed: mail/ftp DNS-only, `new` → origin; SSL Full strict, Always HTTPS, TLS 1.2, email obfuscation off, browser cache respects origin). Details in CONTEXT.md Links.
 
-**Current lead:** Cloudflare zone pending; waiting for the GoDaddy nameserver change to `ashton`/`lucy.ns.cloudflare.com`.
+- Added the missed `artificia.artificiaai.com` mail records (9) to Cloudflare; all 22 copied records match live Hostinger DNS.
+
+**Current lead:** Cloudflare zone pending; waiting for the GoDaddy nameserver change (domain is GoDaddy-registered, hPanel shows it as external; owner to find the GoDaddy login) to `ashton`/`lucy.ns.cloudflare.com`.
 
 **Next:** after cutover verify pages, SSL, `new` redirect, email (MX/DKIM), a test lead and that `REMOTE_ADDR` is the real visitor IP (lead rate limit). Decide whether `artificia_website` should be private (it is public; quick scan found no secrets in the current files, history not scanned). Save GA4 ID G-1980CZ51HJ in Admin → Settings.
 
