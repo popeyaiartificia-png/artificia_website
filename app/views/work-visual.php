@@ -26,7 +26,7 @@
 <?php elseif ($visual === 'support'): ?>
 <div class="work-support" aria-hidden="true">
   <span class="work-ui-note">IT SUPPORT &amp; SYSTEMS</span>
-  <svg viewBox="0 0 470 240" fill="none" aria-hidden="true" focusable="false">
+  <svg viewBox="24 20 424 210" fill="none" aria-hidden="true" focusable="false">
     <ellipse cx="235" cy="124" rx="210" ry="102" stroke="#7D905D" opacity=".15"/>
     <path d="M316 82h29q15 0 15 15v18M75 170H49q-13 0-13-13v-17" stroke="#768A56" stroke-width="1.5"/>
     <rect x="70" y="35" width="250" height="155" rx="10" fill="#293620" stroke="#7F925F" stroke-width="1.5"/>

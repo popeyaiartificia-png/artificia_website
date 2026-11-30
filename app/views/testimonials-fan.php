@@ -47,7 +47,9 @@ $positions = count($videos) === 2 && count($written) === 3 ? [0, .86, -.86, -1.6
     </li>
 <?php endforeach ?>
   </ul>
-  <p class="voices__hint"><?= $hasPhotoNotes ? 'Two portraits are AI-generated.' : 'Real people. In their own words.' ?></p>
+<?php if (!$hasPhotoNotes): ?>
+  <p class="voices__hint">Real people. In their own words.</p>
+<?php endif ?>
   </div>
   <noscript>
     <div id="written-testimonials" class="wrap wits wits--quote">
