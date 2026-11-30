@@ -7,9 +7,12 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 **Done**
 - Moved this Mac checkout to the new GitHub repo `popeyaiartificia-png/artificia_website` (the old `artificiaai-website` now returns 404 for `hardikaseri8-ship-it`, who is now a collaborator with push access). The new repo's history was rewritten (different hashes, no common commit), but it already held all local work except the 16 Nov deploy/GBP/GA4 notes; local `main` was reset to `origin/main` and those notes re-applied (both sides of the CONTEXT/PROGRESS conflicts kept). Old local head tagged `pre-artificia_website-sync` (local only). Applied the AGENTS.md git config (pre-push guard, main-only push, ff-only pull).
 
-**Current lead:** local and remote `main` synchronized.
+- Checked live site: Hostinger (LiteSpeed, 82.25.125.238), WordPress; key pages 200, 404/redirects/SSL correct.
+- Cloudflare: free zone for artificiaai.com added by the user, then configured via API (DNS fixed: mail/ftp DNS-only, `new` → origin; SSL Full strict, Always HTTPS, TLS 1.2, email obfuscation off, browser cache respects origin). Details in CONTEXT.md Links.
 
-**Next:** decide whether `artificia_website` should be private (it is public; quick scan found no secrets in the current files, history not scanned). Save GA4 ID G-1980CZ51HJ in Admin → Settings.
+**Current lead:** Cloudflare zone pending; waiting for the GoDaddy nameserver change to `ashton`/`lucy.ns.cloudflare.com`.
+
+**Next:** after cutover verify pages, SSL, `new` redirect, email (MX/DKIM), a test lead and that `REMOTE_ADDR` is the real visitor IP (lead rate limit). Decide whether `artificia_website` should be private (it is public; quick scan found no secrets in the current files, history not scanned). Save GA4 ID G-1980CZ51HJ in Admin → Settings.
 
 **Blocked:** nothing.
 
