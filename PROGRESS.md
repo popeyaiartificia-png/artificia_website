@@ -2,6 +2,17 @@
 
 One entry per day, newest first. Each has Done / Current lead / Next / Blocked. The full picture lives in [CONTEXT.md](CONTEXT.md).
 
+## 2026-11-30
+
+**Done**
+- Moved this Mac checkout to the new GitHub repo `popeyaiartificia-png/artificia_website` (the old `artificiaai-website` now returns 404 for `hardikaseri8-ship-it`, who is now a collaborator with push access). The new repo's history was rewritten (different hashes, no common commit), but it already held all local work except the 16 Nov deploy/GBP/GA4 notes; local `main` was reset to `origin/main` and those notes re-applied (both sides of the CONTEXT/PROGRESS conflicts kept). Old local head tagged `pre-artificia_website-sync` (local only). Applied the AGENTS.md git config (pre-push guard, main-only push, ff-only pull).
+
+**Current lead:** local and remote `main` synchronized.
+
+**Next:** decide whether `artificia_website` should be private (it is public; quick scan found no secrets in the current files, history not scanned). Save GA4 ID G-1980CZ51HJ in Admin → Settings.
+
+**Blocked:** nothing.
+
 ## 2026-11-17
 
 **Done**
