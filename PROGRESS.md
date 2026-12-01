@@ -14,9 +14,11 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 - **Validation:** /, /contact, /services, /ai-masterclass, /about, /careers, /privacy, robots.txt, sitemap.xml, llms.txt, wp-login all 200; unknown path 404; http→https 301; empty POST /lead 422. Homepage title correct.
 - API notes: cron command max 255 chars after escaping; file upload (TUS) lands in `public_html`; files/content refuses credential files.
 
+- Removed the dangling `new` A/AAAA records from Hostinger DNS (owner request); `new` no longer resolves, apex/www unchanged, site 200. The Cloudflare token now sees no zones (zone appears removed), so nothing to delete there.
+
 **Current lead:** site up on the restored 30 Nov database.
 
-**Next:** owner to check WordPress admin (pages, Leads) and any lead alert emails from 30 Nov–1 Dec to re-add. Decide whether to delete the now-dangling `new` DNS record (Hostinger DNS + Cloudflare zone). Owner may revoke the Hostinger API token when done. Never delete a hPanel website without checking which databases are assigned to it.
+**Next:** owner to check WordPress admin (pages, Leads) and any lead alert emails from 30 Nov–1 Dec to re-add. Owner may revoke the Hostinger API token when done. Never delete a hPanel website without checking which databases are assigned to it.
 
 **Blocked:** nothing.
 
