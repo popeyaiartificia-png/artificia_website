@@ -8,9 +8,11 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 - Confirmed the domain's registrar is GoDaddy (registry WHOIS/RDAP), not Hostinger; nameservers still `ns1/ns2.dns-parking.com`. Owner put the Cloudflare move on hold (does not want to chase the GoDaddy login). Zone left pending, untouched.
 - Outage seen ~12:26 IST (owner screenshot): every WordPress URL returns 500 "Error establishing a database connection" (6/6 retries, robots.txt and wp-login too); static `/assets` return 200; Hostinger status page all operational. This Mac has no Hostinger SSH key/API token and the Hostinger MCP is not authorised.
 
-**Current lead:** site down on the WordPress → MySQL connection. Owner checking hPanel: does `u447231494_artificiawp` open in phpMyAdmin (yes → credentials/config; no → MySQL/Hostinger side), and was any database password/user changed today.
+- **Root cause found:** the owner deleted the `new.artificiaai.com` website in hPanel (now 403/no SSL from the server), and Hostinger deleted the WordPress database `u447231494_artificiawp` with it (hPanel shows only `u447231494_artificia`). Hostinger's database backups still list it (newest files backup 26 Nov 03:44). A first restore from Backups did not bring the site back, likely because the database/user did not exist.
 
-**Next:** fix once the failing layer is known, then re-run the live page sweep. Rollback to the old PHP app will not help if MySQL itself is down (same server).
+**Current lead:** owner recreating `u447231494_artificiawp` (name/user/password copied from `public_html/wp/wp-config.php`), then restoring Hostinger's newest database backup into it.
+
+**Next:** once up, re-run the live page sweep and admin login; compare leads/content after 26 Nov with the private 05:00 IST SQL dump and re-insert anything missing; update CONTEXT (new.artificiaai.com no longer exists).
 
 **Blocked:** server access (owner hPanel or Hostinger MCP authorisation).
 
