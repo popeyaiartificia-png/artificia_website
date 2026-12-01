@@ -2,6 +2,18 @@
 
 One entry per day, newest first. Each has Done / Current lead / Next / Blocked. The full picture lives in [CONTEXT.md](CONTEXT.md).
 
+## 2026-12-01
+
+**Done**
+- Confirmed the domain's registrar is GoDaddy (registry WHOIS/RDAP), not Hostinger; nameservers still `ns1/ns2.dns-parking.com`. Owner put the Cloudflare move on hold (does not want to chase the GoDaddy login). Zone left pending, untouched.
+- Outage seen ~12:26 IST (owner screenshot): every WordPress URL returns 500 "Error establishing a database connection" (6/6 retries, robots.txt and wp-login too); static `/assets` return 200; Hostinger status page all operational. This Mac has no Hostinger SSH key/API token and the Hostinger MCP is not authorised.
+
+**Current lead:** site down on the WordPress → MySQL connection. Owner checking hPanel: does `u447231494_artificiawp` open in phpMyAdmin (yes → credentials/config; no → MySQL/Hostinger side), and was any database password/user changed today.
+
+**Next:** fix once the failing layer is known, then re-run the live page sweep. Rollback to the old PHP app will not help if MySQL itself is down (same server).
+
+**Blocked:** server access (owner hPanel or Hostinger MCP authorisation).
+
 ## 2026-11-30
 
 **Done**
