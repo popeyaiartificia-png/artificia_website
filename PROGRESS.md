@@ -10,11 +10,15 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 
 - **Root cause found:** the owner deleted the `new.artificiaai.com` website in hPanel (now 403/no SSL from the server), and Hostinger deleted the WordPress database `u447231494_artificiawp` with it (hPanel shows only `u447231494_artificia`). Hostinger's database backups still list it (newest files backup 26 Nov 03:44). A first restore from Backups did not bring the site back, likely because the database/user did not exist.
 
-**Current lead:** owner recreating `u447231494_artificiawp` (name/user/password copied from `public_html/wp/wp-config.php`), then restoring Hostinger's newest database backup into it.
+- **Restored ~12:56 IST (07:26 UTC), owner-approved, via Hostinger API** (token saved at `~/.config/hostinger/token`, never committed). API list confirmed the database was gone (hPanel's restore had nothing to restore into). Recreated `u447231494_artificiawp` (same name/user, assigned to artificiaai.com) with a new random password; a one-off cron ran an uploaded helper that copied `wp-config.php` to `backups/wp-config-before-20261201.php`, set the new DB_PASSWORD and imported the newest complete private dump `backups/wordpress-daily/20261129T233001Z` (30 Nov 05:00 IST): import ok, 15 tables. The 1 Dec 05:00 IST dump is incomplete (database already gone), so the deletion happened between 30 Nov 05:00 and 1 Dec 05:00 IST; anything saved in that window (e.g. a lead) is lost from WordPress but would be in the lead alert email/n8n. Temporary crons and the helper script removed; log at `backups/restore-20261201.log` (no secrets).
+- **Validation:** /, /contact, /services, /ai-masterclass, /about, /careers, /privacy, robots.txt, sitemap.xml, llms.txt, wp-login all 200; unknown path 404; http→https 301; empty POST /lead 422. Homepage title correct.
+- API notes: cron command max 255 chars after escaping; file upload (TUS) lands in `public_html`; files/content refuses credential files.
 
-**Next:** once up, re-run the live page sweep and admin login; compare leads/content after 26 Nov with the private 05:00 IST SQL dump and re-insert anything missing; update CONTEXT (new.artificiaai.com no longer exists).
+**Current lead:** site up on the restored 30 Nov database.
 
-**Blocked:** server access (owner hPanel or Hostinger MCP authorisation).
+**Next:** owner to check WordPress admin (pages, Leads) and any lead alert emails from 30 Nov–1 Dec to re-add. Decide whether to delete the now-dangling `new` DNS record (Hostinger DNS + Cloudflare zone). Owner may revoke the Hostinger API token when done. Never delete a hPanel website without checking which databases are assigned to it.
+
+**Blocked:** nothing.
 
 ## 2026-11-30
 

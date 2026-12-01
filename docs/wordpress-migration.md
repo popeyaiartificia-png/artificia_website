@@ -44,7 +44,7 @@ privacy page (`wp post delete 1 2 3 --force`), set permalinks to `/blog/%postnam
 
 - Shared code **outside** `public_html`: `/home/u447231494/domains/artificiaai.com/artificia-wp`.
   Root auto-deployment is disabled because the earlier hPanel deployment replaced `public_html`, including untracked uploads and resumes. The current PHP site is now directly in `public_html`; keep its files and database for rollback. Use controlled updates to shared code, never a static/root replacement deployment.
-- `new.artificiaai.com` points to `public_html/wp`; it was protected with HTTP Basic Auth and noindex during staging and now canonically redirects to the production domain. WordPress uses the separate database `u447231494_artificiawp`; the original `u447231494_artificia` database is read only during import.
+- `new.artificiaai.com` pointed to `public_html/wp` (Basic Auth + noindex during staging, then a canonical redirect). **Deleted from hPanel by the owner around 30 Nov 2026; Hostinger deleted the WordPress database with it. The database was recreated and restored on 1 Dec, now assigned to artificiaai.com.** WordPress uses the separate database `u447231494_artificiawp`; the original `u447231494_artificia` database is read only during import.
 - Symlinks: `wp-content/themes/artificia` → `artificia-wp/wordpress/artificia`, and `<wordpress>/assets` → `artificia-wp/public/assets`.
 - `wp-config.php`: `WP_ENVIRONMENT_TYPE` (`staging`, later `production`), `UPLOADS` = `uploads`,
   `ARTIFICIA_APP_SECRET` and `ARTIFICIA_MAIL_FROM` copied from the old config (never printed or committed).
