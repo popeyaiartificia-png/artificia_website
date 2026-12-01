@@ -16,9 +16,12 @@ One entry per day, newest first. Each has Done / Current lead / Next / Blocked. 
 
 - Removed the dangling `new` A/AAAA records from Hostinger DNS (owner request); `new` no longer resolves, apex/www unchanged, site 200. The Cloudflare token now sees no zones (zone appears removed), so nothing to delete there.
 
-**Current lead:** site up on the restored 30 Nov database.
+- **WPVibe installed (owner request and approval):** "WP Vibe" is WordPress.org plugin `vibe-ai` ("Vibe AI", SeedProd, 1.24.3). Hostinger's plugin-install API does not see this hand-made install in `public_html/wp` (installations list empty), so used one-off crons: fresh backup `backups/wordpress-daily/20261201T075701Z` (15 tables, ok), then `/usr/local/bin/wp --path=…/public_html/wp plugin install vibe-ai --activate` (bare `wp` fails in cron: not on PATH). Success; temporary crons deleted (only the 23:30 UTC daily backup remains). Verified: 11 key URLs 200, 404 page, empty /lead 422, REST adds `wpvibe/v1`, no WPVibe output in public HTML.
+- Added WPVibe MCP to Claude Code (`claude mcp add --transport http wpvibe https://mcp.wpvibe.ai/mcp`, local scope): status "Needs authentication".
 
-**Next:** owner to check WordPress admin (pages, Leads) and any lead alert emails from 30 Nov–1 Dec to re-add. Owner may revoke the Hostinger API token when done. Never delete a hPanel website without checking which databases are assigned to it.
+**Current lead:** site up on the restored 30 Nov database; WPVibe active, waiting for the owner to connect it.
+
+**Next:** owner: run `/mcp` → wpvibe → sign in to WPVibe (free plan), give it `https://artificiaai.com`, open the link and click **Approve** on the site's authorization screen while logged in as admin. Then test with a read-only request (e.g. list pages). Owner to check WordPress admin (pages, Leads) and any lead alert emails from 30 Nov–1 Dec to re-add. Owner may revoke the Hostinger API token when done. Never delete a hPanel website without checking which databases are assigned to it.
 
 **Blocked:** nothing.
 
